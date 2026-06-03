@@ -1,51 +1,121 @@
 {
-  "name": "@charliewilco/yahr",
-  "version": "1.0.0",
-  "main": "index.js",
-  "license": "MIT",
-  "scripts": {
-    "test": "jest",
-    "build": "tsc"
-  },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^4.1.0",
-    "@testing-library/react": "^9.1.3",
-    "@testing-library/react-hooks": "^2.0.1",
-    "@types/jest": "^24.0.11",
-    "@types/node": "^12.7.3",
-    "@types/react": "^16.8.13",
-    "@types/react-dom": "^16.8.3",
-    "husky": "^1.3.1",
-    "jest": "^24.9.0",
-    "lint-staged": "^8.1.5",
-    "prettier": "^1.18.2",
-    "react": "^16.9.0",
-    "react-dom": "^16.9.0",
-    "react-test-renderer": "^16.9.0",
-    "ts-jest": "^24.0.2",
-    "typescript": "^3.6.2"
-  },
-  "prettier": {
-    "printWidth": 85,
-    "bracketSpacing": true,
-    "jsxBracketSameLine": true
-  },
-  "lint-staged": {
-    "*.{js,ts,tsx,json}": [
-      "prettier --write",
-      "git add"
-    ]
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  },
-  "jest": {
-    "preset": "ts-jest",
-    "testEnvironment": "jsdom",
-    "testMatch": [
-      "**/?(*.)+(spec|test).ts?(x)"
-    ]
-  }
+	"name": "@charliewilco/yahr",
+	"version": "2.0.0",
+	"description": "A small collection of React hooks with JavaScript runtime files and TypeScript declarations.",
+	"type": "module",
+	"main": "./src/index.js",
+	"types": "./src/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./src/index.d.ts",
+			"import": "./src/index.js"
+		},
+		"./useClipboard": {
+			"types": "./src/useClipboard.d.ts",
+			"import": "./src/useClipboard.js"
+		},
+		"./useCookies": {
+			"types": "./src/useCookies.d.ts",
+			"import": "./src/useCookies.js"
+		},
+		"./useCountdown": {
+			"types": "./src/useCountdown.d.ts",
+			"import": "./src/useCountdown.js"
+		},
+		"./useDarkMode": {
+			"types": "./src/useDarkMode.d.ts",
+			"import": "./src/useDarkMode.js"
+		},
+		"./useDebounce": {
+			"types": "./src/useDebounce.d.ts",
+			"import": "./src/useDebounce.js"
+		},
+		"./useGeolocation": {
+			"types": "./src/useGeolocation.d.ts",
+			"import": "./src/useGeolocation.js"
+		},
+		"./useIdle": {
+			"types": "./src/useIdle.d.ts",
+			"import": "./src/useIdle.js"
+		},
+		"./useKeyPress": {
+			"types": "./src/useKeyPress.d.ts",
+			"import": "./src/useKeyPress.js"
+		},
+		"./useListener": {
+			"types": "./src/useListener.d.ts",
+			"import": "./src/useListener.js"
+		},
+		"./useLocalStorage": {
+			"types": "./src/useLocalStorage.d.ts",
+			"import": "./src/useLocalStorage.js"
+		},
+		"./useMeasure": {
+			"types": "./src/useMeasure.d.ts",
+			"import": "./src/useMeasure.js"
+		},
+		"./useMedia": {
+			"types": "./src/useMedia.d.ts",
+			"import": "./src/useMedia.js"
+		},
+		"./useOffline": {
+			"types": "./src/useOffline.d.ts",
+			"import": "./src/useOffline.js"
+		},
+		"./usePrevious": {
+			"types": "./src/usePrevious.d.ts",
+			"import": "./src/usePrevious.js"
+		},
+		"./useScroll": {
+			"types": "./src/useScroll.d.ts",
+			"import": "./src/useScroll.js"
+		},
+		"./useTimeout": {
+			"types": "./src/useTimeout.d.ts",
+			"import": "./src/useTimeout.js"
+		},
+		"./useToggle": {
+			"types": "./src/useToggle.d.ts",
+			"import": "./src/useToggle.js"
+		},
+		"./useViewPortSize": {
+			"types": "./src/useViewPortSize.d.ts",
+			"import": "./src/useViewPortSize.js"
+		}
+	},
+	"files": [
+		"src/*.js",
+		"src/*.d.ts",
+		"!src/*.test.js"
+	],
+	"license": "MIT",
+	"scripts": {
+		"build": "npm run check:types",
+		"check": "npm run format:check && npm run check:types && npm test",
+		"check:types": "tsc --noEmit",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"test": "node --import ./test/setup-dom.js --test \"src/*.test.js\""
+	},
+	"peerDependencies": {
+		"react": "^18.0.0 || ^19.0.0",
+		"react-dom": "^18.0.0 || ^19.0.0"
+	},
+	"devDependencies": {
+		"@testing-library/dom": "^10.4.1",
+		"@testing-library/react": "^16.3.2",
+		"@types/node": "^25.9.1",
+		"@types/react": "^19.2.16",
+		"@types/react-dom": "^19.2.3",
+		"@happy-dom/global-registrator": "^20.9.0",
+		"happy-dom": "^20.9.0",
+		"prettier": "^3.8.3",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7",
+		"typescript": "^6.0.3"
+	},
+	"prettier": {
+		"printWidth": 85,
+		"useTabs": true
+	}
 }
