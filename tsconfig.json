@@ -1,22 +1,15 @@
 {
-  "compilerOptions": {
-    "outDir": "dist",
-    "module": "commonjs",
-    "target": "es2019",
-    "lib": ["es6", "dom"],
-    "sourceMap": true,
-    "allowJs": false,
-    "jsx": "react",
-    "declaration": true,
-    "moduleResolution": "node",
-    "rootDir": "src",
-    "noImplicitReturns": true,
-    "noImplicitThis": true,
-    "noImplicitAny": true,
-    "strictNullChecks": false,
-    "downlevelIteration": true
-  },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules"],
-  "lib": ["dom", "es2015", "es2016"]
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": true,
+		"declaration": false,
+		"lib": ["dom", "dom.iterable", "es2024"],
+		"module": "node16",
+		"moduleResolution": "node16",
+		"noEmit": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"target": "es2024"
+	},
+	"include": ["src/**/*.d.ts"]
 }
