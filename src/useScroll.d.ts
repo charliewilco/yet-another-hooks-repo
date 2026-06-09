@@ -1,4 +1,4 @@
-import type * as React from "react";
+import type { RefObject } from "react";
 
 export type ScrollDirection = "up" | "down" | "left" | "right" | null;
 
@@ -13,7 +13,7 @@ export type ScrollTarget =
 	| HTMLElement
 	| null
 	| undefined
-	| React.RefObject<HTMLElement | null>;
+	| RefObject<HTMLElement | null>;
 
 /**
  * Tracks scroll coordinates and the latest direction for a window or element.

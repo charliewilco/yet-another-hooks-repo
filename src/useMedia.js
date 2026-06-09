@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 function getMatches(query, defaultValue) {
 	if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -9,11 +9,9 @@ function getMatches(query, defaultValue) {
 }
 
 function useMedia(query, defaultValue = false) {
-	const [matches, setMatches] = React.useState(() =>
-		getMatches(query, defaultValue),
-	);
+	const [matches, setMatches] = useState(() => getMatches(query, defaultValue));
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
 			return undefined;
 		}

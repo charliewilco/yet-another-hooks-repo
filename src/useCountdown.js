@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
 
 function normalizeSeconds(value) {
 	return Math.max(0, Math.ceil(Number(value) || 0));
@@ -8,10 +8,10 @@ function useCountdown(initialSeconds, options = {}) {
 	const step = normalizeSeconds(options.step ?? 1) || 1;
 	const interval = Math.max(1, Number(options.interval ?? 1000));
 	const initialValue = normalizeSeconds(initialSeconds);
-	const [seconds, setSeconds] = React.useState(initialValue);
-	const [isRunning, setIsRunning] = React.useState(Boolean(options.autoStart));
+	const [seconds, setSeconds] = useState(initialValue);
+	const [isRunning, setIsRunning] = useState(Boolean(options.autoStart));
 
-	const reset = React.useCallback(
+	const reset = useCallback(
 		(nextSeconds) => {
 			setSeconds(normalizeSeconds(nextSeconds ?? initialValue));
 			setIsRunning(Boolean(options.autoStart));
@@ -19,10 +19,10 @@ function useCountdown(initialSeconds, options = {}) {
 		[initialValue, options.autoStart],
 	);
 
-	const start = React.useCallback(() => setIsRunning(true), []);
-	const pause = React.useCallback(() => setIsRunning(false), []);
+	const start = useCallback(() => setIsRunning(true), []);
+	const pause = useCallback(() => setIsRunning(false), []);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!isRunning || seconds <= 0) {
 			return undefined;
 		}

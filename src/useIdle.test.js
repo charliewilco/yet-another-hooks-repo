@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { afterEach, beforeEach, describe, it, mock } from "node:test";
+import { afterEach, beforeEach, describe, test, mock } from "node:test";
 import { act, renderHook } from "@testing-library/react";
 import useIdle from "./useIdle.js";
 
@@ -12,7 +12,7 @@ describe("useIdle", () => {
 		mock.timers.reset();
 	});
 
-	it("marks the page idle after the timeout and active after activity", () => {
+	test("marks the page idle after the timeout and active after activity", () => {
 		const { result } = renderHook(() => useIdle(100));
 
 		act(() => {

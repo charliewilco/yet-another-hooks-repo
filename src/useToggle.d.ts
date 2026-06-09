@@ -1,4 +1,4 @@
-import type * as React from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 export type ToggleValue = boolean | ((currentValue: boolean) => boolean);
 
@@ -10,5 +10,5 @@ export default function useToggle(
 ): [
 	value: boolean,
 	toggle: (value?: ToggleValue) => void,
-	setValue: React.Dispatch<React.SetStateAction<boolean>>,
+	setValue: Dispatch<SetStateAction<boolean>>,
 ];

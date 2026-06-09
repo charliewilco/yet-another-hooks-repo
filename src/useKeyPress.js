@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 function matchesKey(expectedKey, event) {
 	if (typeof expectedKey === "function") {
@@ -13,9 +13,9 @@ function matchesKey(expectedKey, event) {
 }
 
 function useKeyPress(expectedKey, target) {
-	const [isPressed, setIsPressed] = React.useState(false);
+	const [isPressed, setIsPressed] = useState(false);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		const eventTarget = target ?? (typeof window !== "undefined" ? window : null);
 
 		if (!eventTarget || typeof eventTarget.addEventListener !== "function") {

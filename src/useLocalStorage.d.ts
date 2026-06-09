@@ -1,4 +1,4 @@
-import type * as React from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 /**
  * Syncs a React value with localStorage using JSON serialization.
@@ -8,6 +8,6 @@ export default function useLocalStorage<Value>(
 	initialValue?: Value | (() => Value),
 ): [
 	value: Value | undefined,
-	setValue: React.Dispatch<React.SetStateAction<Value | undefined>>,
+	setValue: Dispatch<SetStateAction<Value | undefined>>,
 	removeValue: () => void,
 ];

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, test } from "node:test";
 import { act, renderHook } from "@testing-library/react";
 import useViewPortSize from "./useViewPortSize.js";
 
@@ -15,7 +15,7 @@ function setViewport(width, height) {
 }
 
 describe("useViewPortSize", () => {
-	it("tracks viewport resize events", () => {
+	test("tracks viewport resize events", () => {
 		setViewport(100, 200);
 		const { result } = renderHook(() => useViewPortSize());
 

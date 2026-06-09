@@ -1,13 +1,13 @@
-import * as React from "react";
+import { useCallback, useState } from "react";
 
 function useClipboard(value = "") {
-	const [state, setState] = React.useState({
+	const [state, setState] = useState({
 		copied: false,
 		error: null,
 		value,
 	});
 
-	const copy = React.useCallback(
+	const copy = useCallback(
 		async (nextValue) => {
 			const text = String(nextValue ?? value);
 

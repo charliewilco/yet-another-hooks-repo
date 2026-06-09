@@ -1,11 +1,11 @@
-import type * as React from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 export const DarkModeStorageKey: "yahr:dark-mode";
 
 export type UseDarkModeResult = [
 	enabled: boolean,
 	toggle: () => void,
-	setEnabled: React.Dispatch<React.SetStateAction<boolean>>,
+	setEnabled: Dispatch<SetStateAction<boolean>>,
 ];
 
 /**

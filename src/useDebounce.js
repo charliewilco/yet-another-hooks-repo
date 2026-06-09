@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export function debounce(callback, wait = 0, options = {}) {
 	let timeoutId;
@@ -55,22 +55,22 @@ export function debounce(callback, wait = 0, options = {}) {
 }
 
 export function useDebouncedCallback(callback, wait = 0, options = {}) {
-	const callbackRef = React.useRef(callback);
+	const callbackRef = useRef(callback);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		callbackRef.current = callback;
 	}, [callback]);
 
-	return React.useMemo(
+	return useMemo(
 		() => debounce((...args) => callbackRef.current(...args), wait, options),
 		[wait, options.leading, options.trailing],
 	);
 }
 
 export default function useDebounce(value, wait = 0) {
-	const [debouncedValue, setDebouncedValue] = React.useState(value);
+	const [debouncedValue, setDebouncedValue] = useState(value);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		const timeoutId = setTimeout(() => {
 			setDebouncedValue(value);
 		}, wait);

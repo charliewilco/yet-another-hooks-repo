@@ -1,4 +1,4 @@
-import type * as React from "react";
+import type { RefCallback } from "react";
 
 export interface MeasureRect {
 	bottom: number;
@@ -15,6 +15,6 @@ export interface MeasureRect {
  * Returns a callback ref and the latest bounding client rect for its element.
  */
 export default function useMeasure<T extends Element>(): [
-	ref: React.RefCallback<T>,
+	ref: RefCallback<T>,
 	rect: MeasureRect,
 ];

@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useState } from "react";
 
 function resolveNextValue(nextValue, currentValue) {
 	if (typeof nextValue === "boolean") {
@@ -13,9 +13,9 @@ function resolveNextValue(nextValue, currentValue) {
 }
 
 function useToggle(initialValue = false) {
-	const [value, setValue] = React.useState(Boolean(initialValue));
+	const [value, setValue] = useState(Boolean(initialValue));
 
-	const toggle = React.useCallback((nextValue) => {
+	const toggle = useCallback((nextValue) => {
 		setValue((currentValue) => resolveNextValue(nextValue, currentValue));
 	}, []);
 

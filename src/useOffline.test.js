@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, test } from "node:test";
 import { act, renderHook } from "@testing-library/react";
 import useOffline from "./useOffline.js";
 
@@ -11,7 +11,7 @@ function setOnline(value) {
 }
 
 describe("useOffline", () => {
-	it("tracks offline and online events", () => {
+	test("tracks offline and online events", () => {
 		setOnline(true);
 		const { result } = renderHook(() => useOffline());
 

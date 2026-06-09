@@ -1,14 +1,14 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 function useGeolocation(options = {}) {
 	const { enableHighAccuracy, maximumAge, timeout } = options;
-	const [state, setState] = React.useState({
+	const [state, setState] = useState({
 		error: null,
 		loading: true,
 		position: null,
 	});
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (
 			typeof navigator === "undefined" ||
 			!navigator.geolocation ||

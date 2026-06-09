@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 function readOfflineState() {
 	if (typeof navigator === "undefined") {
@@ -9,9 +9,9 @@ function readOfflineState() {
 }
 
 function useOffline() {
-	const [isOffline, setIsOffline] = React.useState(readOfflineState);
+	const [isOffline, setIsOffline] = useState(readOfflineState);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (typeof window === "undefined") {
 			return undefined;
 		}

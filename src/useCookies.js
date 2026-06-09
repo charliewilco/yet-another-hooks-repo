@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useState } from "react";
 
 const pairSplitRegExp = /; */;
 
@@ -72,15 +72,15 @@ function readCookies() {
 }
 
 function useCookies() {
-	const [cookies, setCookies] = React.useState(readCookies);
+	const [cookies, setCookies] = useState(readCookies);
 
-	const refresh = React.useCallback(() => {
+	const refresh = useCallback(() => {
 		const nextCookies = readCookies();
 		setCookies(nextCookies);
 		return nextCookies;
 	}, []);
 
-	const setCookie = React.useCallback(
+	const setCookie = useCallback(
 		(name, value, options = {}) => {
 			if (typeof document === "undefined") {
 				return;
@@ -92,7 +92,7 @@ function useCookies() {
 		[refresh],
 	);
 
-	const removeCookie = React.useCallback(
+	const removeCookie = useCallback(
 		(name, options = {}) => {
 			setCookie(name, "", {
 				path: "/",
@@ -104,7 +104,7 @@ function useCookies() {
 		[setCookie],
 	);
 
-	const getCookie = React.useCallback((name) => cookies[name], [cookies]);
+	const getCookie = useCallback((name) => cookies[name], [cookies]);
 
 	return {
 		cookies,

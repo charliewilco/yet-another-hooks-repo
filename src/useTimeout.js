@@ -1,19 +1,19 @@
-import * as React from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 function useTimeout(callback, delay) {
-	const callbackRef = React.useRef(callback);
-	const timeoutRef = React.useRef();
+	const callbackRef = useRef(callback);
+	const timeoutRef = useRef();
 
-	React.useEffect(() => {
+	useEffect(() => {
 		callbackRef.current = callback;
 	}, [callback]);
 
-	const clear = React.useCallback(() => {
+	const clear = useCallback(() => {
 		clearTimeout(timeoutRef.current);
 		timeoutRef.current = undefined;
 	}, []);
 
-	const reset = React.useCallback(() => {
+	const reset = useCallback(() => {
 		clear();
 
 		if (delay === null || delay === undefined) {
@@ -25,7 +25,7 @@ function useTimeout(callback, delay) {
 		}, delay);
 	}, [clear, delay]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		reset();
 		return clear;
 	}, [clear, reset]);

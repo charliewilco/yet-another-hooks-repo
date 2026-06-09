@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 function resolveTarget(target) {
 	if (target && "current" in target) {
@@ -47,13 +47,13 @@ function getDirection(previous, next) {
 }
 
 function useScroll(target) {
-	const [state, setState] = React.useState({
+	const [state, setState] = useState({
 		direction: null,
 		x: 0,
 		y: 0,
 	});
 
-	React.useEffect(() => {
+	useEffect(() => {
 		const eventTarget = resolveTarget(target);
 
 		if (!eventTarget || typeof eventTarget.addEventListener !== "function") {

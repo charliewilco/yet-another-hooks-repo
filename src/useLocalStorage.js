@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
 
 function canUseLocalStorage() {
 	return typeof window !== "undefined" && Boolean(window.localStorage);
@@ -35,13 +35,13 @@ function readValue(key, initialValue) {
 }
 
 function useLocalStorage(key, initialValue) {
-	const [value, setValue] = React.useState(() => readValue(key, initialValue));
+	const [value, setValue] = useState(() => readValue(key, initialValue));
 
-	React.useEffect(() => {
+	useEffect(() => {
 		setValue(readValue(key, initialValue));
 	}, [initialValue, key]);
 
-	const writeValue = React.useCallback(
+	const writeValue = useCallback(
 		(nextValue) => {
 			setValue((currentValue) => {
 				const resolvedValue =
@@ -61,7 +61,7 @@ function useLocalStorage(key, initialValue) {
 		[key],
 	);
 
-	const removeValue = React.useCallback(() => {
+	const removeValue = useCallback(() => {
 		if (canUseLocalStorage()) {
 			window.localStorage.removeItem(key);
 		}
@@ -69,7 +69,7 @@ function useLocalStorage(key, initialValue) {
 		setValue(undefined);
 	}, [key]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (typeof window === "undefined") {
 			return undefined;
 		}

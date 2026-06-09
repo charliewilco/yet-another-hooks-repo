@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
 import useMedia from "./useMedia.js";
 
 export const DarkModeStorageKey = "yahr:dark-mode";
@@ -23,12 +23,12 @@ function readStoredPreference() {
 
 function useDarkMode(className = "dark") {
 	const prefersDarkMode = useMedia("(prefers-color-scheme: dark)");
-	const [enabled, setEnabled] = React.useState(() => {
+	const [enabled, setEnabled] = useState(() => {
 		const storedPreference = readStoredPreference();
 		return storedPreference ?? prefersDarkMode;
 	});
 
-	React.useEffect(() => {
+	useEffect(() => {
 		const storedPreference = readStoredPreference();
 
 		if (storedPreference === null) {
@@ -36,7 +36,7 @@ function useDarkMode(className = "dark") {
 		}
 	}, [prefersDarkMode]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (typeof document === "undefined") {
 			return undefined;
 		}
@@ -52,7 +52,7 @@ function useDarkMode(className = "dark") {
 		};
 	}, [className, enabled]);
 
-	const toggle = React.useCallback(() => {
+	const toggle = useCallback(() => {
 		setEnabled((currentValue) => !currentValue);
 	}, []);
 

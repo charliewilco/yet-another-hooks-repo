@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 const DEFAULT_EVENTS = [
 	"keydown",
@@ -10,9 +10,9 @@ const DEFAULT_EVENTS = [
 ];
 
 function useIdle(timeout = 60000, events = DEFAULT_EVENTS) {
-	const [isIdle, setIsIdle] = React.useState(false);
+	const [isIdle, setIsIdle] = useState(false);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (typeof window === "undefined") {
 			return undefined;
 		}

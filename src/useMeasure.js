@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 
 const emptyRect = {
 	bottom: 0,
@@ -25,14 +25,14 @@ function toRect(rect) {
 }
 
 function useMeasure() {
-	const [node, setNode] = React.useState(null);
-	const [rect, setRect] = React.useState(emptyRect);
+	const [node, setNode] = useState(null);
+	const [rect, setRect] = useState(emptyRect);
 
-	const ref = React.useCallback((element) => {
+	const ref = useCallback((element) => {
 		setNode(element);
 	}, []);
 
-	React.useLayoutEffect(() => {
+	useLayoutEffect(() => {
 		if (!node || typeof node.getBoundingClientRect !== "function") {
 			return undefined;
 		}

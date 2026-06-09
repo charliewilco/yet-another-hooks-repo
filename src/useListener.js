@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useRef } from "react";
 
 function resolveTarget(target) {
 	if (target && "current" in target) {
@@ -9,13 +9,13 @@ function resolveTarget(target) {
 }
 
 function useListener(target, eventName, listener, options) {
-	const listenerRef = React.useRef(listener);
+	const listenerRef = useRef(listener);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		listenerRef.current = listener;
 	}, [listener]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		const eventTarget = resolveTarget(target);
 
 		if (!eventTarget || typeof eventTarget.addEventListener !== "function") {

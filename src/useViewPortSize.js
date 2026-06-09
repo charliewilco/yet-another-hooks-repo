@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 function readViewportSize() {
 	if (typeof window === "undefined") {
@@ -12,9 +12,9 @@ function readViewportSize() {
 }
 
 function useViewPortSize() {
-	const [size, setSize] = React.useState(readViewportSize);
+	const [size, setSize] = useState(readViewportSize);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (typeof window === "undefined") {
 			return undefined;
 		}

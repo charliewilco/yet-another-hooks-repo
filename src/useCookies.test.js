@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { beforeEach, describe, it } from "node:test";
+import { beforeEach, describe, test } from "node:test";
 import { act, renderHook } from "@testing-library/react";
 import useCookies from "./useCookies.js";
 import { parseCookies } from "./useCookies.js";
@@ -15,14 +15,14 @@ describe("useCookies", () => {
 		});
 	});
 
-	it("parses cookie strings", () => {
+	test("parses cookie strings", () => {
 		assert.deepEqual(parseCookies("test1=false; test2=hello%20world"), {
 			test1: "false",
 			test2: "hello world",
 		});
 	});
 
-	it("sets and removes cookies", () => {
+	test("sets and removes cookies", () => {
 		const { result } = renderHook(() => useCookies());
 
 		act(() => {

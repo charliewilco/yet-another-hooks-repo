@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { beforeEach, describe, it, mock } from "node:test";
+import { beforeEach, describe, test, mock } from "node:test";
 import { act, renderHook } from "@testing-library/react";
 import useDarkMode from "./useDarkMode.js";
 import { DarkModeStorageKey } from "./useDarkMode.js";
@@ -22,7 +22,7 @@ describe("useDarkMode", () => {
 		mockMatchMedia(false);
 	});
 
-	it("toggles the root class and stores the preference", () => {
+	test("toggles the root class and stores the preference", () => {
 		const { result } = renderHook(() => useDarkMode("night"));
 
 		assert.equal(result.current[0], false);

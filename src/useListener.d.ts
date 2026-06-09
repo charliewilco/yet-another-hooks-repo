@@ -1,10 +1,10 @@
-import type * as React from "react";
+import type { RefObject } from "react";
 
 export type ListenerTarget =
 	| EventTarget
 	| null
 	| undefined
-	| React.RefObject<EventTarget | null>;
+	| RefObject<EventTarget | null>;
 
 /**
  * Subscribes to an EventTarget and keeps the latest listener without resubscribing.
